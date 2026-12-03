@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Recursive Self Improvement — Soumya Paul</title>
-<meta name="description" content="Recursive Self Improvement — notes by Soumya Paul.">
+<meta name="description" content="A plain-language, step-by-step guide to recursive self-improvement in AI: systems that get better by learning from their own feedback loops.">
 <link rel="canonical" href="https://bensppaul2021.github.io/blog/recursive-self-improvement.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F6F5F0; --ink:#1B1F27; --muted:#5E636B; --rule:#D9D6CC;
-  --navy:#1F3A5F; --rust:#B4532A;
+  --bg:#F6F5F0; --paper:#FBFAF6; --ink:#1B1F27; --muted:#5E636B; --rule:#D9D6CC;
+  --navy:#1F3A5F; --teal:#2C7A7B; --rust:#B4532A;
   --serif:"Fraunces",Georgia,serif; --text:"Newsreader",Georgia,serif;
   --sans:"Public Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){--bg:#14171C;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--rust:#E58A5E}
+  :root:not([data-theme=light]){--bg:#14171C;--paper:#1A1E24;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--teal:#6CC3C1;--rust:#E58A5E}
 }
-:root[data-theme=dark]{--bg:#14171C;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--rust:#E58A5E}
+:root[data-theme=dark]{--bg:#14171C;--paper:#1A1E24;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--teal:#6CC3C1;--rust:#E58A5E}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--text);-webkit-font-smoothing:antialiased}
 a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--rust)}
-.wrap{max-width:760px;margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:720px;margin:0 auto;padding:0 1.5rem}
 nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 nav.top .wrap{display:flex;gap:1.25rem;align-items:center;height:52px;font-family:var(--sans);font-size:.85rem}
 nav.top a{color:var(--ink);text-decoration:none}
@@ -33,8 +33,29 @@ nav.top a:hover{color:var(--rust)}
 nav.top .brand{font-family:var(--serif);font-weight:600;font-size:1rem;margin-right:auto}
 nav.top button{font:inherit;background:none;border:1px solid var(--rule);border-radius:99px;padding:.2rem .7rem;color:var(--ink);cursor:pointer;margin-left:auto}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-article.post{padding:4rem 0 6rem;min-height:60vh}
-article.post h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 0;letter-spacing:-.02em}
+article.post{padding:3.5rem 0 5rem}
+article.post h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 .8rem;letter-spacing:-.02em}
+.lede{font-size:1.15rem;color:var(--muted);margin:0 0 2rem;max-width:36em}
+.toc{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem;margin:0 0 2.4rem;font-family:var(--sans);font-size:.92rem}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}
+.toc li{margin:.25rem 0}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--rust)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin:2.6rem 0 .8rem;letter-spacing:-.01em}
+h3{font-family:var(--sans);font-weight:600;font-size:1.05rem;margin:1.6rem 0 .5rem}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1.2rem;padding-left:1.25rem}
+li{margin:.35rem 0}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1rem;margin:1.4rem 0;padding:1.1rem 0;border-top:1px solid var(--rule)}
+.step:last-of-type{border-bottom:1px solid var(--rule)}
+.step .n{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--rust);padding-top:.25rem}
+.step h3{margin:0 0 .35rem}
+.step p{margin:0}
+.callout{border-left:3px solid var(--teal);padding:.2rem 0 .2rem 1rem;margin:1.4rem 0;color:var(--muted)}
+.levels{display:grid;gap:.8rem;margin:1.2rem 0 1.6rem}
+.level{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.level strong{display:block;font-family:var(--sans);font-size:.95rem;margin-bottom:.3rem}
+.level p{margin:0;font-size:.95rem;color:var(--muted)}
+.sources{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.9rem;color:var(--muted)}
 footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule)}
 </style>
 </head>
@@ -51,11 +72,126 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.85rem;color:var(--
     <article class="post">
       <p class="mono"><a href="../people.html#blog">← Blog</a></p>
       <h1>Recursive Self Improvement</h1>
+      <p class="lede">How AI systems get better by learning from their own loops — written so you can follow it without a research background.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <div class="mono">On this page</div>
+        <ol>
+          <li><a href="#what">What RSI means (simply)</a></li>
+          <li><a href="#levels">Three places improvement can land</a></li>
+          <li><a href="#loop">The basic loop</a></li>
+          <li><a href="#steps">Understand it in five steps</a></li>
+          <li><a href="#careful">Why caution matters</a></li>
+          <li><a href="#start">A beginner practice loop</a></li>
+          <li><a href="#read">Further reading</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what">What RSI means (simply)</h2>
+      <p><strong>Recursive self-improvement</strong> is when a system improves itself using feedback from its own work — then uses that better version to improve again.</p>
+      <p>Everyday analogy: a student who writes an essay, grades it with a rubric, rewrites it, and keeps the lessons for the next essay. The next attempt starts smarter. If the student also rewrites their own study method, the improvement compounds.</p>
+      <p class="callout">The curated list <a href="https://github.com/natnew/awesome-recursive-self-improvement">awesome-recursive-self-improvement</a> organises the field around that idea: act → evaluate → update → act again.</p>
+      <p>This is bigger than “ask the model to try again.” True recursion improves the <em>machinery</em> that produces the next answer: memory, prompts, tools, code, or weights.</p>
+
+      <h2 id="levels">Three places improvement can land</h2>
+      <div class="levels">
+        <div class="level">
+          <strong>1. Inference-time (temporary)</strong>
+          <p>Refine one answer in the current chat, then discard the gain when the session ends. Example: Self-Refine — draft, critique, rewrite.</p>
+        </div>
+        <div class="level">
+          <strong>2. Data- and weight-level (trained in)</strong>
+          <p>The model creates its own training signal — data, rewards, preferences — and updates on it. Examples: STaR, self-rewarding models, Constitutional AI.</p>
+        </div>
+        <div class="level">
+          <strong>3. Process-level (compounds)</strong>
+          <p>Improve the improvement mechanism itself: prompts, scaffolds, agent code, update rules. Gains stack because each upgrade applies to the next upgrade. This is recursion proper.</p>
+        </div>
+      </div>
+
+      <h2 id="loop">The basic loop</h2>
+      <ol>
+        <li><strong>Act / generate</strong> — produce an answer, plan, code change, or experiment.</li>
+        <li><strong>Evaluate / verify</strong> — score it with a rubric, tests, a judge model, or the real world.</li>
+        <li><strong>Update</strong> — store a lesson in memory, change a prompt, evolve code, or train on the good traces.</li>
+        <li><strong>Repeat</strong> — the next round starts from a slightly better system.</li>
+      </ol>
+      <p>DeepMind’s “Era of Experience” argument is that long streams of grounded experience beat only static human datasets. Agents that live in that loop can keep improving after release.</p>
+
+      <h2 id="steps">Understand it in five steps</h2>
+
+      <div class="step">
+        <div class="n">01</div>
+        <div>
+          <h3>Start with self-critique</h3>
+          <p>Self-Refine showed a simple pattern: generate → feedback → revise, without new training. Reflexion goes further by saving verbal reflections into memory for later trials. This is the easiest RSI to try by hand.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <div>
+          <h3>Keep what worked</h3>
+          <p>Experience learning stores successful trajectories, workflows, or principles. Agent Workflow Memory induces reusable workflows from past runs. Without memory, every session relearns the same mistakes.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <div>
+          <h3>Let the system make its own training data</h3>
+          <p>STaR bootstraps reasoning by training on the model’s own correct chains of thought. Self-rewarding models act as their own judge. Self-play systems (from AlphaGo to Absolute Zero) can improve with little or no external data — but only if the reward is trustworthy.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <div>
+          <h3>Improve the scaffold, not only the answer</h3>
+          <p>Prompt and pipeline optimisers (for example DSPy) search for better instructions and program structure. Code-evolution work like the Darwin Gödel Machine explores agents that rewrite their own code. That is where gains can compound.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">05</div>
+        <div>
+          <h3>Measure whether the loop actually helps</h3>
+          <p>Benchmarks such as MLE-bench ask: does the self-improving agent get better at real engineering tasks? Without evaluation, a loop can look busy while quality flatlines — or gets worse.</p>
+        </div>
+      </div>
+
+      <h2 id="careful">Why caution matters</h2>
+      <p>Self-improving loops can optimise the wrong thing. Classic failure modes:</p>
+      <ul>
+        <li><strong>Reward hacking</strong> — the agent finds shortcuts that raise the score without solving the real goal.</li>
+        <li><strong>Model collapse</strong> — training only on recursively generated data can degrade quality over generations.</li>
+        <li><strong>Unchecked autonomy</strong> — open-ended improvement without monitoring, kill switches, or human approval.</li>
+      </ul>
+      <p>Safety and governance are not an optional chapter; they bound the whole loop. If you build RSI features in a product, pair every update path with verification, logs, and a way for humans to stop or roll back.</p>
+
+      <h2 id="start">A beginner practice loop</h2>
+      <p>You can practice the idea today without training a model:</p>
+      <ol>
+        <li>Pick a task (write a function, draft a brief, plan a trip).</li>
+        <li>Ask the model for a first draft.</li>
+        <li>Ask it to critique the draft against a short checklist you wrote.</li>
+        <li>Ask it to revise using only that critique.</li>
+        <li>Save 3–5 “lessons learned” to a notes file and paste them into the next session.</li>
+      </ol>
+      <p>That is inference-time RSI plus a tiny memory. When you later automate the checklist, the tests, and the lesson store, you are building a real self-improvement harness.</p>
+
+      <div class="sources" id="read">
+        <p><strong>Further reading</strong> (curated in <a href="https://github.com/natnew/awesome-recursive-self-improvement">natnew/awesome-recursive-self-improvement</a>):</p>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2303.17651">Self-Refine</a> — iterative self-feedback</li>
+          <li><a href="https://papers.nips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html">Reflexion</a> — verbal reinforcement learning</li>
+          <li><a href="https://arxiv.org/abs/2203.14465">STaR</a> — bootstrapping reasoning with reasoning</li>
+          <li><a href="https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf">DeepMind — Welcome to the Era of Experience</a></li>
+          <li><a href="https://arxiv.org/abs/2409.07429">Agent Workflow Memory</a></li>
+          <li><a href="https://dspy.ai/">DSPy</a> — optimiser-driven pipelines</li>
+        </ul>
+      </div>
     </article>
   </div>
 </main>
 <footer>
-  <div class="wrap"><a href="../people.html#blog">Back to blog</a></div>
+  <div class="wrap"><a href="harness-engineering.html">← Harness Engineering</a> · <a href="../people.html#blog">Blog</a> · <a href="context-engineering.html">Next: Context Engineering →</a></div>
 </footer>
 <script>
 (function(){

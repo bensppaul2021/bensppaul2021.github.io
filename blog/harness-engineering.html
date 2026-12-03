@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Harness Engineering — Soumya Paul</title>
-<meta name="description" content="Harness Engineering — notes by Soumya Paul.">
+<meta name="description" content="A plain-language, step-by-step guide to harness engineering: how to shape the environment around AI agents so they work reliably.">
 <link rel="canonical" href="https://bensppaul2021.github.io/blog/harness-engineering.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F6F5F0; --ink:#1B1F27; --muted:#5E636B; --rule:#D9D6CC;
-  --navy:#1F3A5F; --rust:#B4532A;
+  --bg:#F6F5F0; --paper:#FBFAF6; --ink:#1B1F27; --muted:#5E636B; --rule:#D9D6CC;
+  --navy:#1F3A5F; --teal:#2C7A7B; --rust:#B4532A;
   --serif:"Fraunces",Georgia,serif; --text:"Newsreader",Georgia,serif;
   --sans:"Public Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){--bg:#14171C;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--rust:#E58A5E}
+  :root:not([data-theme=light]){--bg:#14171C;--paper:#1A1E24;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--teal:#6CC3C1;--rust:#E58A5E}
 }
-:root[data-theme=dark]{--bg:#14171C;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--rust:#E58A5E}
+:root[data-theme=dark]{--bg:#14171C;--paper:#1A1E24;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--teal:#6CC3C1;--rust:#E58A5E}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--text);-webkit-font-smoothing:antialiased}
 a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--rust)}
-.wrap{max-width:760px;margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:720px;margin:0 auto;padding:0 1.5rem}
 nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 nav.top .wrap{display:flex;gap:1.25rem;align-items:center;height:52px;font-family:var(--sans);font-size:.85rem}
 nav.top a{color:var(--ink);text-decoration:none}
@@ -33,8 +33,25 @@ nav.top a:hover{color:var(--rust)}
 nav.top .brand{font-family:var(--serif);font-weight:600;font-size:1rem;margin-right:auto}
 nav.top button{font:inherit;background:none;border:1px solid var(--rule);border-radius:99px;padding:.2rem .7rem;color:var(--ink);cursor:pointer;margin-left:auto}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-article.post{padding:4rem 0 6rem;min-height:60vh}
-article.post h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 0;letter-spacing:-.02em}
+article.post{padding:3.5rem 0 5rem}
+article.post h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 .8rem;letter-spacing:-.02em}
+.lede{font-size:1.15rem;color:var(--muted);margin:0 0 2rem;max-width:36em}
+.toc{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem;margin:0 0 2.4rem;font-family:var(--sans);font-size:.92rem}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}
+.toc li{margin:.25rem 0}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--rust)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin:2.6rem 0 .8rem;letter-spacing:-.01em}
+h3{font-family:var(--sans);font-weight:600;font-size:1.05rem;margin:1.6rem 0 .5rem}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1.2rem;padding-left:1.25rem}
+li{margin:.35rem 0}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1rem;margin:1.4rem 0;padding:1.1rem 0;border-top:1px solid var(--rule)}
+.step:last-of-type{border-bottom:1px solid var(--rule)}
+.step .n{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--rust);padding-top:.25rem}
+.step h3{margin:0 0 .35rem}
+.step p{margin:0;color:var(--ink)}
+.callout{border-left:3px solid var(--teal);padding:.2rem 0 .2rem 1rem;margin:1.4rem 0;color:var(--muted)}
+.sources{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.9rem;color:var(--muted)}
 footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule)}
 </style>
 </head>
@@ -51,11 +68,118 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.85rem;color:var(--
     <article class="post">
       <p class="mono"><a href="../people.html#blog">← Blog</a></p>
       <h1>Harness Engineering</h1>
+      <p class="lede">A step-by-step guide to the practice of shaping the environment around AI agents so they can work reliably — not just impress once.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <div class="mono">On this page</div>
+        <ol>
+          <li><a href="#what">What is a harness?</a></li>
+          <li><a href="#why">Why it matters</a></li>
+          <li><a href="#steps">Build one in six steps</a></li>
+          <li><a href="#mistakes">Common mistakes</a></li>
+          <li><a href="#start">How to start this week</a></li>
+          <li><a href="#read">Further reading</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what">What is a harness?</h2>
+      <p>Think of an AI model as a powerful engine. A <strong>harness</strong> is everything wrapped around that engine so it can do real work without crashing, drifting, or inventing progress.</p>
+      <p>In plain terms: the harness is the instructions, tools, checks, memory, and safety rails that sit between “chat with a model” and “an agent that finishes a job.”</p>
+      <p class="callout">LangChain puts it cleanly: an agent is <em>model + harness</em>. The model generates; the harness decides what it can see, what it can touch, how long it may run, and how we know it succeeded.</p>
+      <p>Harness engineering sits between context design, evaluation, observability, orchestration, safe autonomy, and software architecture. If an agent fails on a long coding or research task, the cause is often the harness — not a “weak model.”</p>
+
+      <h2 id="why">Why it matters</h2>
+      <p>Chatbots answer one question. Agents run for minutes or hours: they open files, call tools, retry, hand work to the next session, and claim “done.” Without a harness, they:</p>
+      <ul>
+        <li>lose the plot when the context window fills up,</li>
+        <li>lie about success because nothing verified the result,</li>
+        <li>touch systems they should never reach,</li>
+        <li>burn tokens on noise,</li>
+        <li>cannot resume after a crash or a new chat.</li>
+      </ul>
+      <p>Good harnesses are why the same model can score very differently in two products. Hugging Face reported the same weights scoring 62% in one harness and 33% in another. Changing only the harness has moved Deep Agents from 52.8 to 66.5 on Terminal Bench 2.0.</p>
+
+      <h2 id="steps">Build one in six steps</h2>
+      <p>You do not need a giant framework on day one. Grow the harness the way Tejas Kumar’s “basically-ai-harness” tutorial does: start with a bare loop that lies, then add reliability piece by piece.</p>
+
+      <div class="step">
+        <div class="n">01</div>
+        <div>
+          <h3>Write the job, not a vibe</h3>
+          <p>Give the agent an explicit goal, a definition of done, and a short feature or checklist file. Anthropic’s long-running agent work leans on initializer agents, feature lists, and handoff artifacts so the next context window knows where the last one stopped.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <div>
+          <h3>Feed only the context it needs</h3>
+          <p>Treat the context window as a budget, not a dump. Put durable project rules in files like <code>AGENTS.md</code> or <code>CLAUDE.md</code>. Pull the right files in; leave the rest out. Trim, summarize, or park large tool output on disk. This is context engineering — a core piece of the harness.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <div>
+          <h3>Give tools with sharp edges</h3>
+          <p>Tools should be few, clear, and hard to misuse. Prefer sandboxes, typed arguments, allow-lists, and “fail closed” checks before a shell command or payment runs. Anthropic’s guidance on writing tools and MCP code execution is about making the right call easy and the wrong call blocked.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <div>
+          <h3>Add a loop with brakes</h3>
+          <p>Agents need step budgets, retries with backoff, and circuit breakers. If the same failure repeats, stop and escalate to a human. Spending rails (per-action and lifetime ceilings) keep autonomy real without unlimited blast radius.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">05</div>
+        <div>
+          <h3>Verify before you believe</h3>
+          <p>Do not trust the model’s “done.” Run tests, browsers, linters, or deterministic checks. Self-verification and quality gates turn a story into evidence. OpenAI’s agent-eval guidance is useful here: turn traces into repeatable checks.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">06</div>
+        <div>
+          <h3>Observe, then improve the harness</h3>
+          <p>Log traces, tokens, tool calls, and failures. When quality is bad, ask: was this a model limit, or a missing instruction, tool, check, or memory handoff? Thoughtworks frames harness work as context, architectural constraints, and “garbage collection” against entropy — keep cleaning the environment.</p>
+        </div>
+      </div>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li><strong>Buying a framework instead of designing a harness.</strong> State, retries, traces, and concurrency are infrastructure, not just library features.</li>
+        <li><strong>Dumping the whole repo into context.</strong> More tokens often mean more confusion (context rot).</li>
+        <li><strong>No definition of done.</strong> Without checks, the agent optimizes for sounding finished.</li>
+        <li><strong>Unlimited autonomy.</strong> No budgets, no sandbox, no human pause points.</li>
+        <li><strong>Blaming the model first.</strong> Many “skill issues” are harness issues.</li>
+      </ul>
+
+      <h2 id="start">How to start this week</h2>
+      <ol>
+        <li>Pick one real task (for example: “fix this failing test and open a PR”).</li>
+        <li>Write a one-page instruction file: goal, constraints, commands to run, what “done” means.</li>
+        <li>Give the agent only the files and tools needed for that task.</li>
+        <li>Require a verification step (tests or a screenshot) before claiming success.</li>
+        <li>Save a short handoff note for the next session: what changed, what remains, what failed.</li>
+      </ol>
+      <p>That tiny loop is already a harness. Grow it as you learn what breaks.</p>
+
+      <div class="sources" id="read">
+        <p><strong>Further reading</strong> (curated in <a href="https://github.com/walkinglabs/awesome-harness-engineering">walkinglabs/awesome-harness-engineering</a>):</p>
+        <ul>
+          <li><a href="https://openai.com/index/harness-engineering/">OpenAI — Harness engineering</a></li>
+          <li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic — Effective harnesses for long-running agents</a></li>
+          <li><a href="https://blog.langchain.com/the-anatomy-of-an-agent-harness/">LangChain — The anatomy of an agent harness</a></li>
+          <li><a href="https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html">Thoughtworks — Harness engineering</a></li>
+          <li><a href="https://www.humanlayer.dev/blog/12-factor-agents">HumanLayer — 12 Factor Agents</a></li>
+          <li><a href="https://tej.as/blog/what-is-an-agent-harness">Tejas Kumar — What is an agent harness?</a></li>
+        </ul>
+      </div>
     </article>
   </div>
 </main>
 <footer>
-  <div class="wrap"><a href="../people.html#blog">Back to blog</a></div>
+  <div class="wrap"><a href="../people.html#blog">Back to blog</a> · <a href="recursive-self-improvement.html">Next: Recursive Self Improvement →</a></div>
 </footer>
 <script>
 (function(){

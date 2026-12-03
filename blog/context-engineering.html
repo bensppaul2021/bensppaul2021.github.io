@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Context Engineering — Soumya Paul</title>
-<meta name="description" content="Context Engineering — notes by Soumya Paul.">
+<meta name="description" content="A plain-language, step-by-step guide to context engineering: filling an AI’s working memory with the right information at the right time.">
 <link rel="canonical" href="https://bensppaul2021.github.io/blog/context-engineering.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F6F5F0; --ink:#1B1F27; --muted:#5E636B; --rule:#D9D6CC;
-  --navy:#1F3A5F; --rust:#B4532A;
+  --bg:#F6F5F0; --paper:#FBFAF6; --ink:#1B1F27; --muted:#5E636B; --rule:#D9D6CC;
+  --navy:#1F3A5F; --teal:#2C7A7B; --rust:#B4532A;
   --serif:"Fraunces",Georgia,serif; --text:"Newsreader",Georgia,serif;
   --sans:"Public Sans",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){--bg:#14171C;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--rust:#E58A5E}
+  :root:not([data-theme=light]){--bg:#14171C;--paper:#1A1E24;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--teal:#6CC3C1;--rust:#E58A5E}
 }
-:root[data-theme=dark]{--bg:#14171C;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--rust:#E58A5E}
+:root[data-theme=dark]{--bg:#14171C;--paper:#1A1E24;--ink:#E8E6DF;--muted:#9AA0A8;--rule:#2E333B;--navy:#8FB3E0;--teal:#6CC3C1;--rust:#E58A5E}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--text);-webkit-font-smoothing:antialiased}
 a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--rust)}
-.wrap{max-width:760px;margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:720px;margin:0 auto;padding:0 1.5rem}
 nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 nav.top .wrap{display:flex;gap:1.25rem;align-items:center;height:52px;font-family:var(--sans);font-size:.85rem}
 nav.top a{color:var(--ink);text-decoration:none}
@@ -33,8 +33,30 @@ nav.top a:hover{color:var(--rust)}
 nav.top .brand{font-family:var(--serif);font-weight:600;font-size:1rem;margin-right:auto}
 nav.top button{font:inherit;background:none;border:1px solid var(--rule);border-radius:99px;padding:.2rem .7rem;color:var(--ink);cursor:pointer;margin-left:auto}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-article.post{padding:4rem 0 6rem;min-height:60vh}
-article.post h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 0;letter-spacing:-.02em}
+article.post{padding:3.5rem 0 5rem}
+article.post h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0 .8rem;letter-spacing:-.02em}
+.lede{font-size:1.15rem;color:var(--muted);margin:0 0 2rem;max-width:36em}
+.toc{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem;margin:0 0 2.4rem;font-family:var(--sans);font-size:.92rem}
+.toc ol{margin:.4rem 0 0;padding-left:1.2rem}
+.toc li{margin:.25rem 0}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--rust)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin:2.6rem 0 .8rem;letter-spacing:-.01em}
+h3{font-family:var(--sans);font-weight:600;font-size:1.05rem;margin:1.6rem 0 .5rem}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1.2rem;padding-left:1.25rem}
+li{margin:.35rem 0}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1rem;margin:1.4rem 0;padding:1.1rem 0;border-top:1px solid var(--rule)}
+.step:last-of-type{border-bottom:1px solid var(--rule)}
+.step .n{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--rust);padding-top:.25rem}
+.step h3{margin:0 0 .35rem}
+.step p{margin:0}
+.callout{border-left:3px solid var(--teal);padding:.2rem 0 .2rem 1rem;margin:1.4rem 0;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0 1.6rem}
+@media (max-width:640px){.grid4{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.card strong{display:block;font-family:var(--sans);font-size:.95rem;margin-bottom:.3rem}
+.card p{margin:0;font-size:.95rem;color:var(--muted)}
+.sources{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-family:var(--sans);font-size:.9rem;color:var(--muted)}
 footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule)}
 </style>
 </head>
@@ -51,11 +73,141 @@ footer{padding:2rem 0 3rem;font-family:var(--sans);font-size:.85rem;color:var(--
     <article class="post">
       <p class="mono"><a href="../people.html#blog">← Blog</a></p>
       <h1>Context Engineering</h1>
+      <p class="lede">How to fill an AI’s working memory with the right information at each step — a practical walkthrough anyone can follow.</p>
+
+      <nav class="toc" aria-label="On this page">
+        <div class="mono">On this page</div>
+        <ol>
+          <li><a href="#what">What context engineering is</a></li>
+          <li><a href="#vs">Beyond prompting</a></li>
+          <li><a href="#four">Four moves that matter</a></li>
+          <li><a href="#steps">Do it step by step</a></li>
+          <li><a href="#fail">How long contexts fail</a></li>
+          <li><a href="#start">A simple checklist</a></li>
+          <li><a href="#read">Further reading</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="what">What context engineering is</h2>
+      <p>Every AI model has a <strong>context window</strong>: the temporary working memory that holds your instructions, chat history, retrieved documents, tool results, and the model’s next answer.</p>
+      <p><strong>Context engineering</strong> is the craft of putting the <em>right</em> information into that window at each step of a task — not too little, not too much, and not the wrong stuff.</p>
+      <p class="callout">The <a href="https://github.com/yzfly/awesome-context-engineering">awesome-context-engineering</a> definition: “filling the context window with just the right information at each step of an agent’s trajectory.”</p>
+      <p>If prompting is writing a good question, context engineering is designing the desk the model works on: which papers are open, which tools are within reach, and what to archive so the desk stays usable.</p>
+
+      <h2 id="vs">Beyond prompting</h2>
+      <p>A clever one-line prompt helps for short chats. Agents and long sessions need more:</p>
+      <ul>
+        <li>project rules that stay stable across days,</li>
+        <li>retrieved facts from docs or databases,</li>
+        <li>tool outputs that can be huge,</li>
+        <li>memory of what already failed,</li>
+        <li>budgets so cost and quality do not collapse.</li>
+      </ul>
+      <p>Anthropic’s engineering notes treat the context window as a scarce working-memory budget. Manus’s production lessons emphasise KV-cache locality, masking tools instead of removing them, and using the filesystem as external memory. Cursor cut token cost by trimming system prompts and loading tools only when needed.</p>
+
+      <h2 id="four">Four moves that matter</h2>
+      <p>LangChain’s agent context guide groups the work into four strategies:</p>
+      <div class="grid4">
+        <div class="card">
+          <strong>Write</strong>
+          <p>Save state outside the window: notes, files, tickets, memories.</p>
+        </div>
+        <div class="card">
+          <strong>Select</strong>
+          <p>Pull only what is relevant now: search, then read.</p>
+        </div>
+        <div class="card">
+          <strong>Compress</strong>
+          <p>Summarise or drop tokens while keeping goals, errors, and key files.</p>
+        </div>
+        <div class="card">
+          <strong>Isolate</strong>
+          <p>Split work across sub-agents or stages so one mess does not pollute everything.</p>
+        </div>
+      </div>
+
+      <h2 id="steps">Do it step by step</h2>
+
+      <div class="step">
+        <div class="n">01</div>
+        <div>
+          <h3>Decide what must always be present</h3>
+          <p>Write a short standing instruction set: product goal, coding standards, safety rules, “definition of done.” Keep it small. Durable instructions belong in files agents re-read (for example <code>AGENTS.md</code>), not in a giant pasted dump every time.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <div>
+          <h3>Retrieve before you flood</h3>
+          <p>Search first, then open the few best hits. Oversized results should be offloaded or summarised. LangChain’s newer guidance: context engineering starts with retrieval discipline, not with pasting everything “just in case.”</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <div>
+          <h3>Structure what the model sees</h3>
+          <p>Order matters. Put goals and constraints high. Keep the current task clear. Separate “facts,” “tool results,” and “scratch notes.” Recite the goal when threads get long — Manus calls this attention manipulation through recitation.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <div>
+          <h3>Manage growth with compaction</h3>
+          <p>As chats lengthen, summarise completed work, keep failing tests and open decisions, drop noise. Prefer append-only system updates over rewriting the whole history (rewrites can break prompt caches). Compaction is powerful — and must stay honest; do not let summaries invent new instructions.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">05</div>
+        <div>
+          <h3>Use external memory when state beats raw history</h3>
+          <p>Research shows models reading full event histories can lose accuracy as histories grow, while models given an explicit current state stay accurate. Write a living “state of the task” file. Systems like Devin’s memory-and-dreaming pass consolidate notes offline so the live window stays clean.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">06</div>
+        <div>
+          <h3>Isolate risky or noisy work</h3>
+          <p>Give research, verification, or tool-heavy jobs to sub-agents with their own context. Share only conclusions upward. Cognition’s “don’t casually build fragile multi-agents” warning still applies: isolation helps when the contract between agents is clear and context sharing is intentional.</p>
+        </div>
+      </div>
+
+      <h2 id="fail">How long contexts fail</h2>
+      <p>Drew Breunig’s series (linked widely in the awesome list) names failure modes you will recognise:</p>
+      <ul>
+        <li><strong>Poisoning</strong> — a wrong fact enters context and keeps getting repeated.</li>
+        <li><strong>Distraction</strong> — irrelevant text steals attention from the goal.</li>
+        <li><strong>Confusion</strong> — too many similar instructions compete.</li>
+        <li><strong>Clash</strong> — contradictory rules sit in the same window.</li>
+      </ul>
+      <p>Chroma’s “context rot” research shows that simply adding more input tokens can hurt performance. More context is not automatically more intelligence.</p>
+
+      <h2 id="start">A simple checklist</h2>
+      <ol>
+        <li>Write the goal in one sentence and pin it near the top.</li>
+        <li>List the 3–5 sources that actually matter; ignore the rest.</li>
+        <li>Paste or retrieve only those sources (or short excerpts).</li>
+        <li>After each tool call, keep the conclusion — not the whole dump — unless debugging.</li>
+        <li>Every N turns, summarise progress and open questions into a state note.</li>
+        <li>Before trusting the answer, check it against the original goal and sources.</li>
+      </ol>
+      <p>Do this by hand first. Automate later with RAG, memory tools, MCP servers, or agent skills — the principles stay the same.</p>
+
+      <div class="sources" id="read">
+        <p><strong>Further reading</strong> (curated in <a href="https://github.com/yzfly/awesome-context-engineering">yzfly/awesome-context-engineering</a>):</p>
+        <ul>
+          <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li>
+          <li><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">Manus — Lessons from building Manus</a></li>
+          <li><a href="https://blog.langchain.com/context-engineering-for-agents/">LangChain — Context engineering for agents</a></li>
+          <li><a href="https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html">Drew Breunig — How long contexts fail</a></li>
+          <li><a href="https://research.trychroma.com/context-rot">Chroma — Context rot</a></li>
+          <li><a href="https://cursor.com/blog/improved-token-efficiency">Cursor — Improved token efficiency</a></li>
+        </ul>
+      </div>
     </article>
   </div>
 </main>
 <footer>
-  <div class="wrap"><a href="../people.html#blog">Back to blog</a></div>
+  <div class="wrap"><a href="recursive-self-improvement.html">← Recursive Self Improvement</a> · <a href="../people.html#blog">Back to blog</a></div>
 </footer>
 <script>
 (function(){
